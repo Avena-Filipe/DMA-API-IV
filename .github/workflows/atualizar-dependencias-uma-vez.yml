@@ -1,0 +1,38 @@
+name: Atualizar dependencias da API-IV (execucao unica)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/atualizar-dependencias-uma-vez.yml'
+permissions:
+  contents: write
+jobs:
+  corrigir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Instalar dependencias originais
+        run: npm ci --no-fund
+      - name: Atualizar dependencias sem mudancas incompativeis
+        run: npm audit fix --audit-level=high --no-fund
+      - name: Validar sintaxe
+        run: npm run check
+      - name: Executar testes
+        run: npm test
+      - name: Conferir seguranca das dependencias de producao
+        run: npm audit --omit=dev
+      - name: Registrar correcoes no package-lock
+        run: |
+          if ! git diff --quiet -- package-lock.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add package-lock.json
+            git commit -m "fix(deps): atualizar dependencias vulneraveis"
+            git push origin HEAD:main
+          else
+            echo "Nenhuma mudanca no package-lock.json"
+          fi
