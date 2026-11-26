@@ -33,7 +33,11 @@ A curva de aprendizado é informada pelo usuário e não representa uma estimati
 6. Inicie com `npm start`.
 7. Abra **http://localhost:3003/** e teste login, cadastro, listagem, atualização e exclusão.
 
-O `.env.example` sugere `DB_NAME=tecnologias_programacao` para separar a aplicação do banco de alunos existente. Não é necessário criar outro cluster Atlas, somente usar as credenciais corretas e confirmar acesso à rede.
+O `.env.example` sugere `DB_NAME=tecnologias_programacao` para separar a aplicação do banco de alunos existente. **Também é possível usar `DB_NAME=alunos`** no mesmo cluster Atlas: a API-IV grava na coleção `tecnologias`, separada da coleção `alunos`. Não é necessário criar outro cluster. Confirme a senha atual do usuário do banco e o acesso à rede.
+
+**No Windows PowerShell**, use `npm.cmd ci`, `Copy-Item .env.example .env`, `notepad .env` e `npm.cmd start` em vez dos comandos de npm sem `.cmd`, caso a política de execução bloqueie scripts `.ps1`. Para a apresentação, mantenha o terminal do servidor aberto.
+
+O login desta versão é **didático**: `ADMIN_USER` e `ADMIN_PASSWORD` são lidos do `.env`, não de uma coleção de usuários. Para demonstrar, entre com as credenciais configuradas, cadastre uma tecnologia, confira a tabela, edite e exclua o registro.
 
 ## Endpoints
 
